@@ -1,4 +1,3 @@
-// language: java
 package ar.utn.ba.ddsi.metaMapa.controllers;
 
 
@@ -20,6 +19,7 @@ import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 @Controller
 @RequestMapping("/solicitudes")
 @RequiredArgsConstructor
+
 public class SolicitudController {
 
     private final SolicitudService solicitudService;
@@ -70,26 +70,6 @@ public class SolicitudController {
         }
     }
 
-    @PostMapping("/crearSolicitudCambio/{idHecho}")
-    public String crearSolicitudCambio(
-            @PathVariable("idHecho") Long idHecho,
-            @ModelAttribute("solicitudCambio") SolicitudCambioInputDTO solicitud,
-            BindingResult bindingResult,
-            Model model,
-            RedirectAttributes redirectAttributes) {
-        try {
-            System.out.println(solicitud);
-            solicitudService.crearSolicitudCambio(idHecho, solicitud);
-            redirectAttributes.addFlashAttribute("success", "Solicitud de cambio creada con éxito.");
-            redirectAttributes.addFlashAttribute("tipoMensaje", "success");
-            return "redirect:/hechos";
-        } catch (Exception e) {
-            model.addAttribute("idHecho", idHecho);
-            model.addAttribute("error", "Error al crear la solicitud de cambio: " + e.getMessage());
-            model.addAttribute("tipoMensaje", "danger");
-            return "solicitudes/solicitudCambio";
-        }
-    }
 
     @GetMapping("/cambio")
     public String listarSolicitudesCambio(
@@ -177,9 +157,10 @@ public class SolicitudController {
             BindingResult bindingResult,
             Model model,
             RedirectAttributes redirectAttributes) {
+
         try{
             System.out.println("Creando solicitud de eliminacion: " + solicitud);
-            solicitudService.crearSolicitudEliminacion(solicitud);
+            SolicitudEliminacionDTO solicitudCreada = solicitudService.crearSolicitudEliminacion(solicitud);
             redirectAttributes.addFlashAttribute("success", "Solicitud creada con éxito.");
             redirectAttributes.addFlashAttribute("tipoMensaje", "success");
             return "redirect:/hechos";
@@ -189,6 +170,8 @@ public class SolicitudController {
             model.addAttribute("tipoMensaje", "danger");
             return "redirect:/hechos";
         }
+
+
     }
 
 
