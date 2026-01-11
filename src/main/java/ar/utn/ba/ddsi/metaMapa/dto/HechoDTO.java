@@ -17,6 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 public class HechoDTO {
     private Long idHecho;
+    private Long idFuente;
     private String titulo;
     private String descripcion;
     private String categoria;
@@ -29,11 +30,13 @@ public class HechoDTO {
     private String cargaOrigen;
     private Long idUsuario;
     private Boolean anonimo;
+    private  Boolean busquedaCurada;
 
     public String getImagen() {
         if (multimedia != null && !multimedia.isEmpty()) {
             return multimedia.get(0).getUrl();
         }
+
         return null;
     }
 }
